@@ -21,7 +21,7 @@ function colorDe(cp) {
 }
 function estilo(feature) {
   const c = colorDe(feature.properties.cp);
-  return { color: c.borde, weight: 1, fillColor: c.relleno, fillOpacity: 0.35 };
+  return { color: c.borde, weight: 1, fillColor: c.relleno, fillOpacity: 0.35, smoothFactor: 0, noClip: true };
 }
 const capa = L.geoJSON(null, {
   style: estilo,
