@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de códigos postales de México</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Códigos postales de México</h1>
+    <p id="estado" role="status">Cargando mapa…</p>
+  </header>
+
+  <div id="mapa"></div>
+
+  <div id="pausa" class="pausa" hidden>
+    <div class="pausa-caja">
+      <h2 id="pausa-titulo">Mapa en pausa</h2>
+      <p id="pausa-texto">El servicio está desactivado por ahora. Vuelve a intentarlo más tarde.</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

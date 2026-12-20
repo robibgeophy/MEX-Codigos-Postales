@@ -1,0 +1,49 @@
+:root {
+  --fondo: #14202b;
+  --texto: #eaf1f6;
+  --apoyo: #9fb4c4;
+  --acento: #3fb6a8;
+  --barra: 52px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+.barra {
+  height: var(--barra);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--acento);
+}
+.barra h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.barra p { margin: 0; font-size: .85rem; color: var(--apoyo); text-align: right; }
+#mapa { height: calc(100% - var(--barra)); }
+
+.pausa {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 12, 17, .92);
+}
+.pausa[hidden] { display: none; }
+.pausa-caja { max-width: 420px; text-align: center; }
+.pausa-caja h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.pausa-caja p { margin: 0; color: var(--apoyo); line-height: 1.5; }
+
+.popup-cp { font-size: 1rem; font-weight: 600; }
+.popup-estado { color: #4d5d6a; }
+
+@media (max-width: 520px) {
+  .barra { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .barra p { text-align: left; }
+  :root { --barra: 64px; }
+}
