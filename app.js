@@ -69,8 +69,8 @@ async function cargar() {
     pausa.hidden = true;
     clearTimeout(reintento);
     const n = datos.features.length;
-    estado.textContent = n >= 1500
-      ? "Mostrando 1,500 códigos postales; acércate para ver el resto"
+    estado.textContent = n >= 2000
+      ? "Mostrando 2,000 códigos postales; acércate para ver el resto"
       : `${n} códigos postales en esta vista`;
   } catch (e) {
     if (e.name === "AbortError") return;
