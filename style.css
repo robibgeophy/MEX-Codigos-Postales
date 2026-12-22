@@ -61,7 +61,7 @@ body {
   left: 0;
   z-index: 1;
   width: var(--ancho);
-  max-width: calc(100% - 48px);
+  max-width: calc(100% - 88px);  /* 48px tapa botones zoom */
   background: rgba(20, 32, 43, .85);   /* opacidad sidebar, no quitar blur */
   backdrop-filter: blur(6px);
   /*-webkit-backdrop-filter: blur(6px);  /* blur */
@@ -100,5 +100,13 @@ body {
 }
 .panel-asa:hover, .panel-asa:active { background: rgba(63, 182, 168, .35); }
 .panel.cerrado .panel-asa { display: none; }
+
+/*Zoom dinamico, sigue a sidebar */
+
+.contenedor { --ancho: 300px; }
+.leaflet-left { left:min(var(--ancho), calc(100% - 88px)); transition: left .25s ease; }
+.leaflet-left .leaflet-control { margin-left: 42px; }
+.contenedor:has(.panel.cerrado) .leaflet-left { left: 0; }
+
 
 @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
