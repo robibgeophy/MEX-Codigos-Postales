@@ -64,7 +64,7 @@ body {
   max-width: calc(100% - 48px);
   background: rgba(20, 32, 43, .85);   /* opacidad sidebar, no quitar blur */
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  /*-webkit-backdrop-filter: blur(6px);  /* blur */
   transition: transform .25s ease;
 }
 .panel.cerrado { transform: translateX(-100%); }
