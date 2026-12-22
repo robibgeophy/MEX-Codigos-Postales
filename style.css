@@ -62,7 +62,7 @@ body {
   z-index: 1;
   width: var(--ancho);
   max-width: calc(100% - 48px);
-  background: rgba(20, 32, 43, .78);   /* el último número es la opacidad */
+  background: rgba(20, 32, 43, .85);   /* opacidad sidebar, no quitar blur */
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   transition: transform .25s ease;
