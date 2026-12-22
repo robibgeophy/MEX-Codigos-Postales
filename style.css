@@ -47,3 +47,58 @@ body {
   .barra p { text-align: left; }
   :root { --barra: 64px; }
 }
+
+
+/* ---------- Barra lateral ---------- */
+.contenedor { position: relative; height: calc(100% - var(--barra)); overflow: hidden; }
+#mapa { height: 100%; z-index: 0; }
+
+.panel {
+  --ancho: 300px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--ancho);
+  max-width: calc(100% - 48px);
+  background: rgba(20, 32, 43, .78);   /* el último número es la opacidad */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform .25s ease;
+}
+.panel.cerrado { transform: translateX(-100%); }
+
+.panel-cuerpo { height: 100%; overflow-y: auto; }
+.panel details { border-bottom: 1px solid rgba(159, 180, 196, .25); }
+.panel summary { padding: 14px 16px; cursor: pointer; font-weight: 600; }
+.panel details[open] summary { color: var(--acento); }
+.panel details > div { padding: 0 16px 14px; font-size: .9rem; line-height: 1.5; color: var(--apoyo); }
+
+.panel-boton {
+  position: absolute;
+  top: 12px;
+  left: 100%;
+  width: 32px;
+  height: 44px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.panel-asa {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  border-right: 2px solid var(--acento);
+}
+.panel-asa:hover, .panel-asa:active { background: rgba(63, 182, 168, .35); }
+.panel.cerrado .panel-asa { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
