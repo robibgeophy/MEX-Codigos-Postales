@@ -13,7 +13,7 @@
     <p id="estado" role="status">Cargando mapa…</p>
   </header>
 
-  <div id="mapa"></div>
+  
 
   <div id="pausa" class="pausa" hidden>
     <div class="pausa-caja">
@@ -22,7 +22,39 @@
     </div>
   </div>
 
+  
+  <main class="contenedor">
+  <div id="mapa"></div>
+
+    <aside id="panel" class="panel" aria-label="Panel lateral">
+      <div id="panel-cuerpo" class="panel-cuerpo">
+        <details open>
+          <summary>Acerca del mapa</summary>
+          <div>Acércate al mapa para ver los códigos postales. Haz clic en un polígono para ver su estado.</div>
+        </details>
+        
+        <details>
+          <summary>Búsqueda</summary>
+          <div>Aquí ira el buscador de códigos postales.</div>
+        </details>
+        <details>
+          <summary>Fuentes</summary>
+          <div>Códigos postales de SEPOMEX via datos.gob.mx. Mapa base de OpenStreetMap.</div>
+        </details>
+      </div>
+      <div id="panel-asa" class="panel-asa" role="separator" tabindex="0" aria-orientation="vertical"
+        aria-label="Ancho del panel" aria-valuemin="220" aria-valuemax="520" aria-valuenow="300">
+      </div>
+
+      <button id="panel-boton" class="panel-boton" type="button" aria-expanded="true" aria-label="Cerrar panel">‹</button>
+    </aside>
+      
+  </main>
+
+
+  
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
+  <script src="sidebar.js"></script>
 </body>
 </html>
